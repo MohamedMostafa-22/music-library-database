@@ -1,0 +1,4 @@
+[
+  { "authorId": 1, "name": "John Smith", "origin": "USA" },
+  { "authorId": 2, "name": "Emily Johnson", "origin": "UK" }
+]

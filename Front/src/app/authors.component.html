@@ -1,0 +1,83 @@
+<div class="page">
+  <h2>Authors</h2>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h3>{{ editingId() === null ? 'Create Author' : 'Edit Author' }}</h3>
+      <button type="button" (click)="startCreate()" [disabled]="loading()">New</button>
+    </div>
+
+    <form (ngSubmit)="submitForm()" #authorForm="ngForm" class="song-form">
+      <div class="field">
+        <label for="name">Name</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          required
+          [ngModel]="formName()"
+          (ngModelChange)="formName.set($event)"
+        />
+      </div>
+
+      <div class="field">
+        <label for="origin">Origin</label>
+        <input
+          id="origin"
+          name="origin"
+          type="text"
+          required
+          [ngModel]="formOrigin()"
+          (ngModelChange)="formOrigin.set($event)"
+        />
+      </div>
+
+      <div class="actions">
+        <button type="submit" [disabled]="loading()">
+          {{ editingId() === null ? 'Create' : 'Update' }}
+        </button>
+        <button type="button" (click)="startCreate()" [disabled]="loading()">
+          Clear
+        </button>
+      </div>
+
+      <p class="hint">
+        Use the form to add or edit authors.
+      </p>
+    </form>
+
+    <p *ngIf="error()" class="error">{{ error() }}</p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h3>All Authors</h3>
+      <button type="button" (click)="loadAuthors()" [disabled]="loading()">Reload</button>
+    </div>
+
+    <p *ngIf="loading()">Loading...</p>
+    <p *ngIf="!loading() && authors().length === 0">No authors found.</p>
+
+    <table *ngIf="authors().length > 0" class="data-table">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Name</th>
+          <th>Origin</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let author of authors()">
+          <td>{{ author.authorId }}</td>
+          <td>{{ author.name }}</td>
+          <td>{{ author.origin }}</td>
+          <td>
+            <button type="button" (click)="startEdit(author)" [disabled]="loading()">Edit</button>
+            <button type="button" (click)="delete(author)" [disabled]="loading()">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>

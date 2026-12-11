@@ -1,0 +1,5 @@
+[
+  { "songId": 1, "musicianId": 1 },
+  { "songId": 1, "musicianId": 2 },
+  { "songId": 2, "musicianId": 1 }
+]

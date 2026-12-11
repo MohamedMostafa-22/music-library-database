@@ -1,0 +1,98 @@
+<div class="page">
+  <h2>Albums</h2>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h3>{{ editingId() === null ? 'Create Album' : 'Edit Album' }}</h3>
+      <button type="button" (click)="startCreate()" [disabled]="loading()">New</button>
+    </div>
+
+    <form (ngSubmit)="submitForm()" #albumForm="ngForm" class="song-form">
+      <div class="field">
+        <label for="title">Title</label>
+        <input
+          id="title"
+          name="title"
+          type="text"
+          required
+          [ngModel]="formTitle()"
+          (ngModelChange)="formTitle.set($event)"
+        />
+      </div>
+
+      <div class="field">
+        <label for="releaseDate">Release Date</label>
+        <input
+          id="releaseDate"
+          name="releaseDate"
+          type="date"
+          required
+          [ngModel]="formReleaseDate()"
+          (ngModelChange)="formReleaseDate.set($event)"
+        />
+      </div>
+
+      <div class="field">
+        <label for="authorId">Author ID</label>
+        <input
+          id="authorId"
+          name="authorId"
+          type="number"
+          min="1"
+          required
+          [ngModel]="formAuthorId()"
+          (ngModelChange)="formAuthorId.set($event ? +$event : null)"
+        />
+      </div>
+
+      <div class="actions">
+        <button type="submit" [disabled]="loading()">
+          {{ editingId() === null ? 'Create' : 'Update' }}
+        </button>
+        <button type="button" (click)="startCreate()" [disabled]="loading()">
+          Clear
+        </button>
+      </div>
+
+      <p class="hint">
+        Use the form to add or edit albums.
+      </p>
+    </form>
+
+    <p *ngIf="error()" class="error">{{ error() }}</p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h3>All Albums</h3>
+      <button type="button" (click)="loadAlbums()" [disabled]="loading()">Reload</button>
+    </div>
+
+    <p *ngIf="loading()">Loading...</p>
+    <p *ngIf="!loading() && albums().length === 0">No albums found.</p>
+
+    <table *ngIf="albums().length > 0" class="data-table">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Title</th>
+          <th>Release Date</th>
+          <th>Author Id</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let album of albums()">
+          <td>{{ album.albumId }}</td>
+          <td>{{ album.title }}</td>
+          <td>{{ album.releaseDate | date: 'yyyy-MM-dd' }}</td>
+          <td>{{ album.authorId }}</td>
+          <td>
+            <button type="button" (click)="startEdit(album)" [disabled]="loading()">Edit</button>
+            <button type="button" (click)="delete(album)" [disabled]="loading()">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>

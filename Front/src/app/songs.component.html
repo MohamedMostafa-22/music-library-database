@@ -1,0 +1,113 @@
+<div class="page">
+  <h2>Songs</h2>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h3>{{ editingSongId() === null ? 'Create Song' : 'Edit Song' }}</h3>
+      <button type="button" (click)="startCreate()" [disabled]="loading()">New</button>
+    </div>
+
+    <form (ngSubmit)="submitForm()" #songForm="ngForm" class="song-form">
+      <div class="field">
+        <label for="title">Title</label>
+        <input
+          id="title"
+          name="title"
+          type="text"
+          required
+          [ngModel]="formTitle()"
+          (ngModelChange)="formTitle.set($event)"
+        />
+      </div>
+
+      <div class="field">
+        <label for="genre">Genre</label>
+        <input
+          id="genre"
+          name="genre"
+          type="text"
+          required
+          [ngModel]="formGenre()"
+          (ngModelChange)="formGenre.set($event)"
+        />
+      </div>
+
+      <div class="field">
+        <label for="duration">Duration (seconds)</label>
+        <input
+          id="duration"
+          name="duration"
+          type="number"
+          min="1"
+          required
+          [ngModel]="formDuration()"
+          (ngModelChange)="formDuration.set($event ? +$event : null)"
+        />
+      </div>
+
+      <div class="field">
+        <label for="albumId">Album ID</label>
+        <input
+          id="albumId"
+          name="albumId"
+          type="number"
+          min="1"
+          required
+          [ngModel]="formAlbumId()"
+          (ngModelChange)="formAlbumId.set($event ? +$event : null)"
+        />
+      </div>
+
+      <div class="actions">
+        <button type="submit" [disabled]="loading()">
+          {{ editingSongId() === null ? 'Create' : 'Update' }}
+        </button>
+        <button type="button" (click)="startCreate()" [disabled]="loading()">
+          Clear
+        </button>
+      </div>
+
+      <p class="hint">
+        Use the form to add or edit songs. Select a song from the table below to edit.
+      </p>
+    </form>
+
+    <p *ngIf="error()" class="error">{{ error() }}</p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h3>All Songs</h3>
+      <button type="button" (click)="loadSongs()" [disabled]="loading()">Reload</button>
+    </div>
+
+    <p *ngIf="loading()">Loading...</p>
+    <p *ngIf="!loading() && songs().length === 0">No songs found.</p>
+
+    <table *ngIf="songs().length > 0" class="data-table">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Title</th>
+          <th>Genre</th>
+          <th>Duration</th>
+          <th>Album Id</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let song of songs()">
+          <td>{{ song.songId }}</td>
+          <td>{{ song.title }}</td>
+          <td>{{ song.genre }}</td>
+          <td>{{ song.duration }}</td>
+          <td>{{ song.albumId }}</td>
+          <td>
+            <button type="button" (click)="startEdit(song)" [disabled]="loading()">Edit</button>
+            <button type="button" (click)="deleteSong(song)" [disabled]="loading()">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>

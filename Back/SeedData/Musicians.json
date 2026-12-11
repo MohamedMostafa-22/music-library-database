@@ -1,0 +1,4 @@
+[
+  { "musicianId": 1, "fullName": "Alice Brown", "primaryInstrument": "Guitar" },
+  { "musicianId": 2, "fullName": "Bob Davis", "primaryInstrument": "Drums" }
+]

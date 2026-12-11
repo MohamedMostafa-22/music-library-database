@@ -1,0 +1,83 @@
+<div class="page">
+  <h2>Musicians</h2>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h3>{{ editingId() === null ? 'Create Musician' : 'Edit Musician' }}</h3>
+      <button type="button" (click)="startCreate()" [disabled]="loading()">New</button>
+    </div>
+
+    <form (ngSubmit)="submitForm()" #musicianForm="ngForm" class="song-form">
+      <div class="field">
+        <label for="fullName">Full Name</label>
+        <input
+          id="fullName"
+          name="fullName"
+          type="text"
+          required
+          [ngModel]="formFullName()"
+          (ngModelChange)="formFullName.set($event)"
+        />
+      </div>
+
+      <div class="field">
+        <label for="primaryInstrument">Primary Instrument</label>
+        <input
+          id="primaryInstrument"
+          name="primaryInstrument"
+          type="text"
+          required
+          [ngModel]="formPrimaryInstrument()"
+          (ngModelChange)="formPrimaryInstrument.set($event)"
+        />
+      </div>
+
+      <div class="actions">
+        <button type="submit" [disabled]="loading()">
+          {{ editingId() === null ? 'Create' : 'Update' }}
+        </button>
+        <button type="button" (click)="startCreate()" [disabled]="loading()">
+          Clear
+        </button>
+      </div>
+
+      <p class="hint">
+        Use the form to add or edit musicians.
+      </p>
+    </form>
+
+    <p *ngIf="error()" class="error">{{ error() }}</p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h3>All Musicians</h3>
+      <button type="button" (click)="loadMusicians()" [disabled]="loading()">Reload</button>
+    </div>
+
+    <p *ngIf="loading()">Loading...</p>
+    <p *ngIf="!loading() && musicians().length === 0">No musicians found.</p>
+
+    <table *ngIf="musicians().length > 0" class="data-table">
+      <thead>
+        <tr>
+          <th>Id</th>
+          <th>Full Name</th>
+          <th>Primary Instrument</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let musician of musicians()">
+          <td>{{ musician.musicianId }}</td>
+          <td>{{ musician.fullName }}</td>
+          <td>{{ musician.primaryInstrument }}</td>
+          <td>
+            <button type="button" (click)="startEdit(musician)" [disabled]="loading()">Edit</button>
+            <button type="button" (click)="delete(musician)" [disabled]="loading()">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
