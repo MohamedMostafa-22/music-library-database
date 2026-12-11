@@ -43,3 +43,7 @@ The many-to-many links (songs to authors, songs to musicians, songs to playlists
    npm start
    ```
    Then open `http://localhost:4200`. The API allows CORS from that origin.
+
+## Screenshots
+
+No screenshots are included in this repository yet.
